@@ -1,6 +1,6 @@
 # Hestia Google
 
-A Firefox add-on that replaces the Google logo with Hestia. It can also hide Google's AI Overview and AI Mode buttons.
+A Firefox add-on that replaces the Google logo with Hestia from Danmachi. It can also hide Google's AI Overview and AI Mode buttons.
 
 ![Google homepage with Hestia](docs/homepage.png)
 
