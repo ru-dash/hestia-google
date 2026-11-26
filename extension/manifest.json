@@ -1,0 +1,51 @@
+{
+  "manifest_version": 2,
+  "name": "Hestia Google",
+  "version": "1.2.0",
+  "description": "Replaces the Google logo (and tab icon) with Hestia, and can hide the AI Overview and AI Mode buttons.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["storage"],
+  "browser_action": {
+    "default_title": "Hestia Google",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "64": "icons/icon-64.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.google.com/*", "*://google.com/*",
+        "*://www.google.co.uk/*", "*://www.google.ca/*", "*://www.google.com.au/*",
+        "*://www.google.co.nz/*", "*://www.google.ie/*", "*://www.google.co.in/*",
+        "*://www.google.de/*", "*://www.google.fr/*", "*://www.google.es/*",
+        "*://www.google.it/*", "*://www.google.nl/*", "*://www.google.be/*",
+        "*://www.google.ch/*", "*://www.google.at/*", "*://www.google.se/*",
+        "*://www.google.no/*", "*://www.google.dk/*", "*://www.google.fi/*",
+        "*://www.google.pl/*", "*://www.google.pt/*", "*://www.google.com.br/*",
+        "*://www.google.com.mx/*", "*://www.google.com.ar/*", "*://www.google.co.jp/*",
+        "*://www.google.co.kr/*", "*://www.google.com.tw/*", "*://www.google.com.hk/*",
+        "*://www.google.com.sg/*", "*://www.google.com.ph/*", "*://www.google.co.za/*"
+      ],
+      "js": ["images.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": ["images/*.png", "icons/*.png"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "hestia-google@local",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}

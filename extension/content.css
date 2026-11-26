@@ -1,0 +1,82 @@
+/* Hide the stock logo before our art is placed, so it never flashes. */
+html.hestia-pending img.lnXdpd,
+html.hestia-pending #hplogo,
+html.hestia-pending .k1zIA img,
+html.hestia-pending .k1zIA svg,
+html.hestia-pending a[aria-label="Go to Google Home"] svg,
+html.hestia-pending #logo svg,
+html.hestia-pending a[href*="webhp"] img,
+html.hestia-pending a[href*="webhp"] svg {
+  opacity: 0 !important;
+}
+
+/* AI Overview removal. The #m-x-content rule hides its body instantly so it
+   never flashes; the script then hides the whole block (heading, frame, spacing). */
+html.hestia-noai #m-x-content,
+.hestia-ai-hidden {
+  display: none !important;
+}
+
+/* AI Mode buttons: the results tab is hidden instantly by its link; the
+   script catches the rest (e.g. the button inside the homepage search box). */
+html.hestia-noaimode a[href*="udm=50"],
+.hestia-aimode-hidden {
+  display: none !important;
+}
+
+/* Covered logo stays in place (and clickable), just invisible. */
+.hestia-hidden {
+  opacity: 0 !important;
+  transition: none !important;
+}
+/* ...except a Doodle's Share button, which shouldn't be clickable when unseen. */
+.hestia-extra {
+  pointer-events: none !important;
+}
+
+.hestia-art {
+  position: absolute !important;
+  z-index: 1;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  pointer-events: none !important;
+  user-select: none;
+  image-rendering: auto;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  filter: drop-shadow(0 6px 16px rgba(30, 40, 90, 0.12));
+}
+
+.hestia-art.hestia-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Let her fade out gently below the search box instead of ending in a hard edge. */
+.hestia-art.hestia-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 90%);
+  mask-image: linear-gradient(to bottom, #000 58%, transparent 90%);
+}
+
+/* On results pages she sits in the header, above its background, and fades
+   out before reaching the tabs row. */
+.hestia-art.hestia-results {
+  z-index: 990;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  filter: drop-shadow(0 2px 5px rgba(30, 40, 90, 0.15));
+}
+
+@media (prefers-color-scheme: dark) {
+  .hestia-art {
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hestia-art { transition: opacity 0.2s linear; transform: none; }
+}

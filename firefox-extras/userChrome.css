@@ -1,0 +1,15 @@
+/* Hestia Firefox customisations.
+ * Replaces the Firefox logo Firefox uses as the icon for its own pages
+ * (New Tab, Home, Firefox View, etc.) with the anime fox icon. */
+
+/* Tab icons that use the Firefox branding logo. */
+.tab-icon-image[src^="chrome://branding/"],
+.tabbrowser-tab:is([label="New Tab"], [label="Firefox View"]) .tab-icon-image {
+  content: url("firefox-anime.png") !important;
+}
+
+/* The Firefox logo in the address bar on Firefox's own pages. */
+#identity-icon-box[pageproxystate] #identity-icon[style*="chrome://branding/"],
+#identity-box.chromeUI #identity-icon {
+  list-style-image: url("firefox-anime.png") !important;
+}

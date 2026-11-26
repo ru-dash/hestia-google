@@ -1,0 +1,12 @@
+# Never commit signing credentials or Mozilla upload state
+hestia.txt
+*.secret
+.env
+.amo-upload-uuid
+
+# Build output
+*.xpi
+*.zip
+web-ext-artifacts/
+signed/
+node_modules/

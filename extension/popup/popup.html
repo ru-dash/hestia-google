@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hestia Google</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img class="mark" src="../icons/icon-64.png" alt="">
+    <div>
+      <h1>Hestia Google</h1>
+      <p class="sub">Pick who greets you on Google</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="grid" id="grid" role="radiogroup" aria-label="Image">
+      <button class="tile random" data-id="random" role="radio">
+        <span class="dice" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+        </span>
+        <span class="label">Random</span>
+      </button>
+      <!-- image tiles inserted here -->
+    </div>
+  </section>
+
+  <section class="rows">
+    <label class="row"><span>Homepage</span><input type="checkbox" id="home" class="switch"></label>
+    <label class="row"><span>Search results</span><input type="checkbox" id="results" class="switch"></label>
+    <label class="row"><span>Tab icon</span><input type="checkbox" id="favicon" class="switch"></label>
+    <label class="row"><span>Soft fade under search box</span><input type="checkbox" id="fade" class="switch"></label>
+    <label class="row"><span>Hide AI Overview</span><input type="checkbox" id="noAI" class="switch"></label>
+    <label class="row"><span>Hide AI Mode buttons</span><input type="checkbox" id="noAIMode" class="switch"></label>
+    <div class="row slider">
+      <label for="scale">Size</label>
+      <input type="range" id="scale" min="70" max="140" step="5">
+      <output id="scaleOut" for="scale">100%</output>
+    </div>
+  </section>
+
+  <script src="../images.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
